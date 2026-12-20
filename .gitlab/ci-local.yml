@@ -229,6 +229,8 @@ test-healthz-docker:
 
 pages:
     stage: test
+    # NOTE: runner の Pod 起動失敗 (CI ノードの一時的な DiskPressure 等) で落ちないよう自動リトライする
+    extends: .retry-transient
     needs:
         - test-pytest
 
